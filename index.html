@@ -1,0 +1,799 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#090609">
+<title>FOREVER — A Gift Beyond Words</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;500;600;700&family=Cormorant+Garamond:wght@300;400;500;600&display=swap');
+
+:root {
+  --gold: #d6b477;
+  --gold-light: #f5dfad;
+  --wine: #651c32;
+  --dark: #090609;
+  --cream: #f5e9df;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  min-height: 100svh;
+  overflow: hidden;
+  background:
+    radial-gradient(ellipse at 50% 52%, #271019 0%, #120910 38%, #080609 78%);
+  color: var(--cream);
+  font-family: 'Cairo', sans-serif;
+}
+
+button { font: inherit; }
+
+.scene {
+  min-height: 100svh;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  perspective: 1200px;
+}
+
+.ambient {
+  position: absolute;
+  width: 650px;
+  height: 650px;
+  border-radius: 50%;
+  background: radial-gradient(circle, #69243a20, transparent 68%);
+  pointer-events: none;
+  animation: breathe 6s ease-in-out infinite alternate;
+}
+
+@keyframes breathe {
+  to { transform: scale(1.25); opacity: .55; }
+}
+
+.stars {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.star {
+  position: absolute;
+  width: 2px;
+  height: 2px;
+  border-radius: 50%;
+  background: #f3d6a1;
+  box-shadow: 0 0 8px #e7b978;
+  animation: twinkle var(--duration) ease-in-out infinite alternate;
+}
+
+@keyframes twinkle {
+  from { opacity: .15; transform: scale(.7); }
+  to { opacity: 1; transform: scale(1.8); }
+}
+
+.content {
+  position: relative;
+  z-index: 3;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding: 25px 16px;
+}
+
+.brand {
+  font-family: 'Cormorant Garamond', serif;
+  letter-spacing: 9px;
+  font-size: 17px;
+  color: var(--gold);
+  margin-bottom: 13px;
+  direction: ltr;
+}
+
+.brand-line {
+  width: 45px;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--gold), transparent);
+  margin: 0 auto 22px;
+}
+
+.heading {
+  font-size: clamp(21px, 4vw, 30px);
+  font-weight: 300;
+  color: #f3e6dc;
+  letter-spacing: 1px;
+}
+
+.subtitle {
+  color: #aa9292;
+  font-size: 12px;
+  margin-top: 7px;
+  font-weight: 300;
+}
+
+/* صندوق الهدية */
+
+.gift-area {
+  position: relative;
+  width: 310px;
+  height: 310px;
+  margin: 15px auto 4px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.floor-glow {
+  position: absolute;
+  bottom: 30px;
+  width: 260px;
+  height: 70px;
+  background: #9b354b35;
+  filter: blur(35px);
+  border-radius: 50%;
+  transition: .8s;
+}
+
+.gift {
+  position: relative;
+  width: 220px;
+  height: 205px;
+  transform-style: preserve-3d;
+  transform: rotateX(-5deg) rotateY(-9deg);
+  transition: transform 1s ease;
+}
+
+.box-body {
+  position: absolute;
+  width: 220px;
+  height: 145px;
+  bottom: 0;
+  background: linear-gradient(115deg, #35111d, #691d34 45%, #3d101f);
+  border: 1px solid #a66b55;
+  box-shadow:
+    inset 0 0 30px #0008,
+    0 20px 45px #0009;
+  transform-style: preserve-3d;
+}
+
+.box-body::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, #0003, transparent 30%, #ffffff08 65%, #0003);
+}
+
+.ribbon-vertical {
+  position: absolute;
+  z-index: 2;
+  left: 88px;
+  top: 0;
+  width: 43px;
+  height: 100%;
+  background: linear-gradient(90deg, #a57b45, #f2d69b, #b2874b);
+  box-shadow: 0 0 12px #0007;
+}
+
+.ribbon-horizontal {
+  position: absolute;
+  z-index: 3;
+  top: 54px;
+  width: 100%;
+  height: 35px;
+  background: linear-gradient(#b38b50, #f1d9a0, #a47b43);
+}
+
+.box-front {
+  position: absolute;
+  z-index: 4;
+  left: 0;
+  bottom: 0;
+  height: 20px;
+  width: 100%;
+  background: linear-gradient(#8a3445, #451323);
+  border-top: 1px solid #b27c60;
+}
+
+.lid {
+  position: absolute;
+  z-index: 8;
+  top: 32px;
+  left: -10px;
+  width: 240px;
+  height: 44px;
+  background: linear-gradient(110deg, #52172a, #832d43 48%, #4b1426);
+  border: 1px solid #b18162;
+  transform-origin: center bottom;
+  transform-style: preserve-3d;
+  transition: transform 1.5s cubic-bezier(.18,.75,.18,1);
+  box-shadow: 0 -4px 16px #0006;
+}
+
+.lid::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, #0003, transparent 50%, #fff1);
+}
+
+.lid-ribbon {
+  position: absolute;
+  z-index: 2;
+  width: 43px;
+  height: 100%;
+  left: 98px;
+  background: linear-gradient(90deg, #aa8046, #f7dfaa, #ad8044);
+}
+
+.bow {
+  position: absolute;
+  z-index: 12;
+  top: 8px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 90px;
+  height: 43px;
+  transition: 1s;
+}
+
+.bow::before, .bow::after {
+  content: "";
+  position: absolute;
+  width: 37px;
+  height: 27px;
+  border: 6px solid #e9c98e;
+  border-radius: 50% 50% 8% 50%;
+  top: 0;
+}
+
+.bow::before {
+  left: 4px;
+  transform: rotate(25deg);
+}
+
+.bow::after {
+  right: 4px;
+  transform: rotate(65deg) scaleX(-1);
+}
+
+.bow-center {
+  position: absolute;
+  width: 17px;
+  height: 17px;
+  background: radial-gradient(circle at 30% 30%, #fff1c7, #b38b4b);
+  border-radius: 50%;
+  left: 36px;
+  top: 15px;
+  z-index: 3;
+}
+
+/* الهدية الداخلية */
+
+.reveal {
+  position: absolute;
+  z-index: 5;
+  bottom: 48px;
+  left: 50%;
+  width: 180px;
+  height: 200px;
+  transform: translateX(-50%);
+  opacity: 0;
+  pointer-events: none;
+  transition: 1.2s .5s;
+}
+
+.crystal {
+  position: absolute;
+  top: 15px;
+  left: 50%;
+  width: 112px;
+  height: 112px;
+  transform: translateX(-50%) rotate(-45deg) scale(.4);
+  background: linear-gradient(135deg, #ffb3c8, #bd345b 55%, #65152d);
+  border-radius: 14px 0 14px 0;
+  box-shadow:
+    0 0 25px #ff537b80,
+    0 0 70px #ff315a45,
+    inset 5px 5px 15px #ffffff55;
+  transition: 1.4s .9s cubic-bezier(.2,.8,.2,1);
+}
+
+.crystal::before, .crystal::after {
+  content: "";
+  position: absolute;
+  width: 112px;
+  height: 112px;
+  background: inherit;
+  border-radius: 50%;
+}
+
+.crystal::before { top: -56px; }
+.crystal::after { left: 56px; }
+
+.crystal-core {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  transform: rotate(45deg);
+  z-index: 2;
+  color: #fff0e9;
+  font-size: 42px;
+  text-shadow: 0 0 15px white;
+}
+
+.crystal-core span {
+  display: block;
+  transform: rotate(0);
+}
+
+.ring {
+  position: absolute;
+  width: 175px;
+  height: 175px;
+  border: 1px solid #d9ad7a70;
+  border-radius: 50%;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%) rotateX(70deg);
+  box-shadow: 0 0 20px #e6b17c30;
+}
+
+.ring.two {
+  width: 205px;
+  height: 205px;
+  top: -15px;
+  transform: translateX(-50%) rotateX(70deg) rotateZ(55deg);
+}
+
+.sparkle {
+  position: absolute;
+  color: #f6d59d;
+  font-size: 20px;
+  animation: float 3s ease-in-out infinite;
+}
+
+.sparkle.s1 { top: 0; left: 10px; }
+.sparkle.s2 { top: 60px; right: 0; animation-delay: 1s; }
+.sparkle.s3 { bottom: 10px; left: 25px; animation-delay: 1.7s; }
+
+@keyframes float {
+  0%,100% { transform: translateY(0) rotate(0); opacity: .5; }
+  50% { transform: translateY(-14px) rotate(30deg); opacity: 1; }
+}
+
+/* حالة الفتح */
+
+.gift.open .lid {
+  transform: translateY(-150px) rotateX(115deg) rotateZ(-7deg);
+}
+
+.gift.open .bow {
+  transform: translate(-50%, -155px) rotate(20deg);
+  opacity: 0;
+}
+
+.gift.open .reveal {
+  opacity: 1;
+}
+
+.gift.open .crystal {
+  transform: translateX(-50%) rotate(-45deg) scale(.65);
+}
+
+.gift.open {
+  transform: rotateX(-5deg) rotateY(-9deg) translateY(20px);
+}
+
+.gift.open ~ .floor-glow {
+  transform: scale(1.6);
+  background: #a22d504d;
+}
+
+/* النص والأزرار */
+
+.action {
+  position: relative;
+  z-index: 10;
+  margin-top: 4px;
+}
+
+.open-btn {
+  border: 1px solid #c9a56e;
+  background: linear-gradient(120deg, #3a1421, #6b2639, #3a1421);
+  color: #f6dfb7;
+  padding: 13px 43px;
+  border-radius: 2px;
+  font-size: 13px;
+  letter-spacing: 1px;
+  cursor: pointer;
+  box-shadow: 0 5px 30px #0008, inset 0 0 15px #ffffff08;
+  transition: .4s;
+}
+
+.open-btn:hover {
+  background: linear-gradient(120deg, #64253b, #963d55, #64253b);
+  box-shadow: 0 0 30px #a94c6370;
+  transform: translateY(-3px);
+}
+
+.open-btn:disabled { opacity: .5; cursor: default; }
+
+.hint {
+  color: #947d80;
+  font-size: 10px;
+  margin-top: 15px;
+  letter-spacing: 1px;
+}
+
+.footer {
+  position: absolute;
+  bottom: 18px;
+  color: #79636a;
+  font-family: 'Cormorant Garamond', serif;
+  letter-spacing: 3px;
+  font-size: 11px;
+  direction: ltr;
+}
+
+/* المشهد النهائي */
+
+.final-scene {
+  position: absolute;
+  z-index: 20;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  background: radial-gradient(ellipse, #401323 0%, #160a11 45%, #080609 100%);
+  opacity: 0;
+  visibility: hidden;
+  transition: 1.5s;
+  padding: 20px;
+}
+
+.final-scene.show {
+  opacity: 1;
+  visibility: visible;
+}
+
+.final-heart {
+  font-size: 100px;
+  color: #f06a89;
+  filter: drop-shadow(0 0 30px #e83d70);
+  animation: heartbeat 2s ease-in-out infinite;
+}
+
+@keyframes heartbeat {
+  0%,100% { transform: scale(1); }
+  15% { transform: scale(1.13); }
+  30% { transform: scale(1); }
+  45% { transform: scale(1.09); }
+}
+
+.final-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(35px, 8vw, 58px);
+  letter-spacing: 5px;
+  color: var(--gold-light);
+  direction: ltr;
+  margin-top: 22px;
+}
+
+.final-sub {
+  color: #d6b7b4;
+  font-size: 14px;
+  margin-top: 12px;
+  font-weight: 300;
+}
+
+.replay {
+  margin-top: 40px;
+  color: var(--gold);
+  background: transparent;
+  border: 1px solid #a98760;
+  padding: 10px 28px;
+  cursor: pointer;
+  transition: .3s;
+}
+
+.replay:hover {
+  background: #ffffff0b;
+  box-shadow: 0 0 20px #d6b47730;
+}
+
+/* الجزيئات */
+
+.particle {
+  position: absolute;
+  z-index: 15;
+  pointer-events: none;
+  animation: particleFly var(--time) ease-out forwards;
+  color: var(--color);
+  font-size: var(--size);
+}
+
+@keyframes particleFly {
+  0% { transform: translate(0,0) scale(.3) rotate(0); opacity: 0; }
+  15% { opacity: 1; }
+  100% {
+    transform: translate(var(--x), var(--y)) scale(1.2) rotate(180deg);
+    opacity: 0;
+  }
+}
+
+.music {
+  position: absolute;
+  top: 20px;
+  left: 20px;
+  z-index: 30;
+  width: 39px;
+  height: 39px;
+  border: 1px solid #b99b7055;
+  border-radius: 50%;
+  color: var(--gold);
+  background: #ffffff08;
+  cursor: pointer;
+  font-size: 15px;
+}
+
+@media(max-width:500px) {
+  .gift-area {
+    transform: scale(.87);
+    margin: -2px auto -8px;
+  }
+  .heading { font-size: 22px; }
+  .content { padding-top: 35px; }
+}
+
+@media(max-height:650px) {
+  .content { transform: scale(.82); }
+  .footer { bottom: 7px; }
+}
+</style>
+</head>
+
+<body>
+
+<div class="scene" id="scene">
+  <div class="ambient"></div>
+  <div class="stars" id="stars"></div>
+
+  <button class="music" id="musicBtn" aria-label="تشغيل الموسيقى">♫</button>
+
+  <main class="content" id="mainContent">
+
+    <div class="brand">FOREVER</div>
+    <div class="brand-line"></div>
+
+    <h1 class="heading">هناك شيء صغير ينتظرك...</h1>
+    <p class="subtitle">لحظة واحدة فقط، ودع المفاجأة تتحدث.</p>
+
+    <div class="gift-area">
+      <div class="floor-glow"></div>
+
+      <div class="gift" id="gift">
+
+        <div class="reveal">
+          <div class="ring"></div>
+          <div class="ring two"></div>
+          <div class="crystal">
+            <div class="crystal-core"><span>♥</span></div>
+          </div>
+          <div class="sparkle s1">✦</div>
+          <div class="sparkle s2">✧</div>
+          <div class="sparkle s3">✦</div>
+        </div>
+
+        <div class="box-body">
+          <div class="ribbon-vertical"></div>
+          <div class="ribbon-horizontal"></div>
+          <div class="box-front"></div>
+        </div>
+
+        <div class="lid">
+          <div class="lid-ribbon"></div>
+        </div>
+
+        <div class="bow">
+          <div class="bow-center"></div>
+        </div>
+
+      </div>
+    </div>
+
+    <div class="action">
+      <button class="open-btn" id="openBtn">
+        افتحي هديتكِ ✦
+      </button>
+      <p class="hint" id="hint">صُنعت هذه اللحظة لتكون مختلفة</p>
+    </div>
+
+  </main>
+
+  <section class="final-scene" id="finalScene">
+    <div class="final-heart">♥</div>
+    <div class="final-title">FOREVER</div>
+    <p class="final-sub">بعض الأشياء الجميلة لا تحتاج إلى مناسبة.</p>
+    <button class="replay" id="replayBtn">إعادة التجربة ↺</button>
+  </section>
+
+  <div class="footer">A LITTLE MAGIC • MADE WITH LOVE</div>
+</div>
+
+<script>
+const gift = document.getElementById('gift');
+const openBtn = document.getElementById('openBtn');
+const hint = document.getElementById('hint');
+const finalScene = document.getElementById('finalScene');
+const replayBtn = document.getElementById('replayBtn');
+const stars = document.getElementById('stars');
+const musicBtn = document.getElementById('musicBtn');
+
+let opened = false;
+let audioContext = null;
+let musicEnabled = false;
+let musicTimer = null;
+let audioNodes = [];
+
+function createStars() {
+  for (let i = 0; i < 95; i++) {
+    const star = document.createElement('i');
+    star.className = 'star';
+    star.style.left = Math.random() * 100 + '%';
+    star.style.top = Math.random() * 100 + '%';
+    star.style.setProperty('--duration', (2 + Math.random() * 5) + 's');
+    star.style.animationDelay = Math.random() * 4 + 's';
+    stars.appendChild(star);
+  }
+}
+
+function burst(count = 65) {
+  const symbols = ['✦', '✧', '♥', '·', '✺'];
+  const colors = ['#e7c48d', '#ff8ca9', '#fff0d5', '#d96b83'];
+
+  for (let i = 0; i < count; i++) {
+    const p = document.createElement('span');
+    p.className = 'particle';
+    p.textContent = symbols[Math.floor(Math.random() * symbols.length)];
+
+    p.style.left = (50 + (Math.random() - .5) * 18) + '%';
+    p.style.top = (52 + (Math.random() - .5) * 12) + '%';
+    p.style.setProperty('--x', ((Math.random() - .5) * 650) + 'px');
+    p.style.setProperty('--y', (-100 - Math.random() * 480) + 'px');
+    p.style.setProperty('--time', (2 + Math.random() * 2.5) + 's');
+    p.style.setProperty('--size', (10 + Math.random() * 16) + 'px');
+    p.style.setProperty('--color', colors[Math.floor(Math.random() * colors.length)]);
+
+    document.getElementById('scene').appendChild(p);
+    setTimeout(() => p.remove(), 5000);
+  }
+}
+
+/* موسيقى هادئة مولّدة محلياً دون ملفات خارجية */
+
+function playTone(frequency, start, duration, volume = 0.025) {
+  if (!audioContext) return;
+
+  const oscillator = audioContext.createOscillator();
+  const gain = audioContext.createGain();
+
+  oscillator.type = 'sine';
+  oscillator.frequency.value = frequency;
+
+  gain.gain.setValueAtTime(0, start);
+  gain.gain.linearRampToValueAtTime(volume, start + 0.3);
+  gain.gain.exponentialRampToValueAtTime(0.001, start + duration);
+
+  oscillator.connect(gain);
+  gain.connect(audioContext.destination);
+
+  oscillator.start(start);
+  oscillator.stop(start + duration + .1);
+}
+
+function startMusic() {
+  if (musicEnabled) return;
+
+  try {
+    audioContext = new (window.AudioContext || window.webkitAudioContext)();
+    audioContext.resume();
+    musicEnabled = true;
+    musicBtn.textContent = '♫';
+    musicBtn.style.background = '#d6b47722';
+
+    const notes = [261.63, 329.63, 392, 329.63, 293.66, 349.23, 440, 349.23];
+    let index = 0;
+
+    musicTimer = setInterval(() => {
+      if (!musicEnabled || !audioContext) return;
+      const now = audioContext.currentTime;
+      playTone(notes[index % notes.length], now, 2.7, 0.018);
+      playTone(notes[index % notes.length] * 2, now, 2, 0.006);
+      index++;
+    }, 1100);
+  } catch (e) {
+    musicEnabled = false;
+  }
+}
+
+function stopMusic() {
+  musicEnabled = false;
+  clearInterval(musicTimer);
+  musicTimer = null;
+
+  if (audioContext) {
+    audioContext.suspend();
+  }
+
+  musicBtn.style.background = '#ffffff08';
+}
+
+musicBtn.addEventListener('click', () => {
+  if (musicEnabled) {
+    stopMusic();
+    musicBtn.textContent = '♫';
+  } else {
+    startMusic();
+    musicBtn.textContent = '♪';
+  }
+});
+
+function openGift() {
+  if (opened) return;
+  opened = true;
+
+  openBtn.disabled = true;
+  openBtn.textContent = 'لحظة من السحر...';
+  hint.textContent = 'استمتعي بالمفاجأة ✦';
+
+  if (musicEnabled) startMusic();
+
+  gift.classList.add('open');
+
+  setTimeout(() => burst(85), 650);
+  setTimeout(() => burst(55), 1600);
+
+  setTimeout(() => {
+    finalScene.classList.add('show');
+    burst(100);
+  }, 4500);
+}
+
+function replay() {
+  opened = false;
+  finalScene.classList.remove('show');
+  gift.classList.remove('open');
+
+  openBtn.disabled = false;
+  openBtn.textContent = 'افتحي هديتكِ ✦';
+  hint.textContent = 'صُنعت هذه اللحظة لتكون مختلفة';
+
+  document.querySelectorAll('.particle').forEach(p => p.remove());
+}
+
+openBtn.addEventListener('click', () => {
+  openGift();
+  if (!musicEnabled) startMusic();
+});
+
+replayBtn.addEventListener('click', replay);
+
+createStars();
+</script>
+
+</body>
+</html>
