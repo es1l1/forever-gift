@@ -8,72 +8,749 @@
 
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,500;1,400&display=swap');
-:root{--bg:#160b12;--ink:#f5e8df;--green:#173d2d;--green2:#24563d;--gold:#d5b16e;--red:#8f263e;--wine:#4a1428;--muted:#c4aeb0;--panel:#24101b;--line:#563044;--cream:#f4e6d8}
-*{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth}
-body{background:radial-gradient(ellipse at 75% 20%,#3a1728 0%,transparent 42%),radial-gradient(ellipse at 15% 85%,#173b2b 0%,transparent 38%),linear-gradient(135deg,#100910,#1c0d17 55%,#101b14);color:var(--ink);font-family:'Cairo',sans-serif;min-height:100vh;overflow-x:hidden}
-body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.18;background-image:radial-gradient(#d8b77a 0.7px,transparent .7px);background-size:34px 34px;mask-image:linear-gradient(to bottom,black,transparent 85%)}
-button,input,textarea,select{font:inherit}button{cursor:pointer}
-header{height:78px;padding:0 6%;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #6b3d4b;background:rgba(20,9,16,.78);backdrop-filter:blur(18px);position:relative;z-index:20;box-shadow:0 8px 35px #0003}
-.logo{font-family:'Playfair Display',serif;font-size:27px;font-style:italic;direction:ltr;color:#e2bd7a;letter-spacing:.5px;text-shadow:0 0 22px #c68c5330}
-.header-right{display:flex;gap:22px;align-items:center;color:#d6c0ae;font-size:11px;letter-spacing:1.5px}
-.hero{max-width:1450px;margin:auto;min-height:calc(100vh - 78px);display:grid;grid-template-columns:.9fr 1.1fr;align-items:center;padding:35px 6%;gap:35px;position:relative;z-index:1}
-.intro{max-width:500px}.eyebrow{color:#d5b16e;letter-spacing:4px;font-family:'Playfair Display',serif;font-size:12px;direction:ltr;margin-bottom:22px;text-shadow:0 0 18px #d5b16e25}
-.intro h1{font-family:'Playfair Display',serif;font-size:clamp(38px,5.2vw,68px);font-weight:400;line-height:1.35;color:#f5e8df;letter-spacing:-1px;text-shadow:0 8px 35px #0005}.intro h1 span{color:#d78b98;font-style:italic}
-.description{color:#c6b2b0;line-height:2.35;font-size:14px;margin:20px 0 32px;max-width:440px}
-.primary{background:linear-gradient(125deg,#7f2038,#a43a4d);color:#fff5e9;border:1px solid #c17b78;padding:15px 32px;border-radius:4px;transition:all .35s ease;box-shadow:0 9px 28px #7f20383d;letter-spacing:.2px}.primary:hover{background:linear-gradient(125deg,#17432f,#286044);border-color:#799879;transform:translateY(-3px);box-shadow:0 14px 32px #17432f55}
-.secondary{background:transparent;border:1px solid #a17a68;padding:13px 23px;color:#e4c5a0}.secondary:hover{background:#40202b}
-.hero-note{margin-top:35px;color:#c2a477;font-size:10px;letter-spacing:2.5px}
-.tree-stage{min-height:550px;position:relative;display:flex;justify-content:center;align-items:center;perspective:1100px}
-.stage-glow{position:absolute;width:470px;height:470px;background:radial-gradient(circle,#8c4c4b44 0%,#355b4140 34%,transparent 72%);filter:blur(12px)}
-.tree-platform{position:absolute;width:400px;height:85px;bottom:45px;border-radius:50%;background:linear-gradient(180deg,#73534a,#34252a 70%,#1c171b);box-shadow:0 22px 45px #0008,inset 0 3px 8px #f1d7b322;transform:rotateX(60deg);border:1px solid #b68c5b66}
-.tree{position:relative;width:320px;height:420px;transform-style:preserve-3d;animation:treeFloat 6s ease-in-out infinite;filter:drop-shadow(0 16px 20px #0007)}
-@keyframes treeFloat{0%,100%{transform:translateY(0) rotateY(-5deg)}50%{transform:translateY(-10px) rotateY(5deg)}}
-.tree-name{position:absolute;top:0;width:100%;text-align:center;font-family:'Playfair Display',serif;font-size:26px;color:#e0bd79;direction:ltr;z-index:10;letter-spacing:.7px;text-shadow:0 2px 14px #d5a85b55}
-.star-top{position:absolute;top:29px;left:50%;transform:translateX(-50%);color:#e5c47b;font-size:40px;filter:drop-shadow(0 0 12px #e6c77c);z-index:9}
-.tree-part{position:absolute;left:50%;transform:translateX(-50%);width:0;height:0;border-left:var(--w) solid transparent;border-right:var(--w) solid transparent;border-bottom:var(--h) solid var(--c);filter:drop-shadow(0 7px 8px #0008)}
-.part1{top:85px;--w:42px;--h:100px;--c:#8b3445}.part2{top:130px;--w:78px;--h:130px;--c:#28553b}.part3{top:185px;--w:115px;--h:150px;--c:#1e4933}.part4{top:245px;--w:150px;--h:155px;--c:#143726}
-.tree-trunk{position:absolute;bottom:0;left:50%;transform:translateX(-50%);width:35px;height:65px;background:linear-gradient(90deg,#39251e,#9b7049,#3a241e);border-radius:2px}
-.ornament{position:absolute;z-index:5;width:13px;height:13px;border-radius:50%;background:var(--o);border:1px solid #ffe9bd99;box-shadow:0 2px 8px #0007,0 0 12px #e6c88966,inset -2px -2px 3px #0003}
-.ornament:nth-of-type(1){top:160px;left:130px}.ornament:nth-of-type(2){top:190px;left:200px}.ornament:nth-of-type(3){top:240px;left:90px}.ornament:nth-of-type(4){top:270px;left:230px}.ornament:nth-of-type(5){top:325px;left:115px}.ornament:nth-of-type(6){top:345px;left:190px}.ornament:nth-of-type(7){top:215px;left:145px}.ornament:nth-of-type(8){top:300px;left:165px}
-.garland{position:absolute;z-index:4;width:190px;height:180px;left:50%;top:155px;transform:translateX(-50%);border-bottom:2px dotted #e0bd79;border-radius:0 0 50% 50%;filter:drop-shadow(0 0 5px #d9b66d88)}
-.gifts{position:absolute;bottom:30px;width:100%;display:flex;justify-content:center;gap:6px;align-items:flex-end;z-index:7}
-.gift{width:43px;height:38px;position:relative;background:var(--gift);border:1px solid #f2d5a566;border-radius:3px;box-shadow:0 8px 14px #0007,inset 0 2px 5px #ffffff35;cursor:pointer;transition:.35s}.gift:hover{transform:translateY(-13px) scale(1.09);filter:brightness(1.15);box-shadow:0 15px 24px #0008}
-.gift:before{content:"";position:absolute;left:40%;width:20%;height:100%;background:linear-gradient(90deg,#a77b42,#f1d99b,#b68b4e)}.gift:after{content:"";position:absolute;top:-8px;left:-3px;width:calc(100% + 6px);height:9px;background:inherit;border:1px solid #f2d5a566;border-radius:2px}
-.gift:nth-child(2){height:55px;width:48px}.gift:nth-child(3){height:34px;width:38px}.gift:nth-child(4){height:48px;width:50px}.gift:nth-child(5){height:40px;width:40px}
-.snow{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:2}.snow i{position:absolute;top:-10px;width:4px;height:4px;background:#f4d8cb;border-radius:50%;box-shadow:0 0 8px #e5b9a5;animation:fall var(--speed) linear infinite;animation-delay:var(--delay);opacity:.75}
-@keyframes fall{to{transform:translateY(650px) translateX(50px);opacity:.05}}
-.creator{display:none;max-width:620px;margin:55px auto;padding:38px;background:linear-gradient(145deg,#2b1421,#1d1019);border:1px solid #704052;border-radius:8px;box-shadow:0 25px 75px #0007;position:relative;z-index:3}.creator h2{font-size:30px;font-weight:500;color:#e3b6a5;margin-bottom:10px}.creator p{color:#c6aeb0;font-size:13px;margin-bottom:25px;line-height:2}
-.field{margin-bottom:20px}.field label{display:block;font-size:13px;color:#e0c5ad;font-weight:500;margin-bottom:8px}.field input,.field textarea,.field select{width:100%;border:1px solid #654052;background:#170d15;padding:14px;outline:none;border-radius:4px;color:#f3e5dc;transition:all .3s;color-scheme:dark}.field input:focus,.field textarea:focus,.field select:focus{border-color:#c58c78;box-shadow:0 0 0 3px #a43a4d28}.field input::placeholder,.field textarea::placeholder{color:#927b83}.field textarea{height:125px;resize:vertical;line-height:2}.fields-row{display:grid;grid-template-columns:1fr 1fr;gap:16px}
-.share-result{display:none;background:linear-gradient(135deg,#183729,#203c2d);padding:24px;margin-top:24px;border:1px solid #547657;border-radius:5px;color:#f1e4d1}.share-result strong{color:#e2c17d}.share-result p{margin:10px 0;color:#d0c1ad}.share-result input{width:100%;padding:13px;direction:ltr;border:1px solid #735b54;background:#160e15;color:#f4dfc9;margin:12px 0;border-radius:3px}.copy-btn{background:linear-gradient(120deg,#8a263d,#a83c50);color:white;border:1px solid #bd7c7d;padding:12px 24px;border-radius:3px;transition:.3s}.copy-btn:hover{background:#24563d;transform:translateY(-2px)}
-.back-btn{background:none;border:0;color:#d8a9a5;margin-bottom:22px;transition:.3s}.back-btn:hover{color:#d8bd76}
-.greeting{display:none;min-height:calc(100vh - 78px);align-items:center;justify-content:center;flex-direction:column;text-align:center;padding:30px 20px 50px;background:radial-gradient(ellipse at center,#431d2b77 0%,transparent 70%);position:relative;z-index:1}.greeting .eyebrow{margin-bottom:15px}.greeting h1{font-family:'Playfair Display',serif;font-size:clamp(35px,6vw,55px);font-weight:400;color:#e2b5a3;direction:ltr;letter-spacing:.5px;text-shadow:0 5px 25px #0007}.greeting .from{color:#c9afb0;margin:12px 0 25px;font-size:14px}.greeting .tree-stage{width:100%;max-width:550px;min-height:420px}.greeting .tree-stage .tree{transform:scale(.82)}
-.greeting .gift-message{max-width:470px;width:100%;line-height:2.4;color:#f0dfd5;background:linear-gradient(145deg,#301725,#21111c);border:1px solid #744153;border-radius:7px;padding:30px;box-shadow:0 20px 60px #0008;display:none;white-space:pre-wrap;animation:messageReveal .7s ease both}
-@keyframes messageReveal{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:translateY(0)}}
-.greeting .open-gift{padding:15px 36px;background:linear-gradient(120deg,#8d293d,#aa4052);color:#fff3e9;border:1px solid #c17b7d;border-radius:4px;margin:15px;box-shadow:0 10px 28px #8d293d55;transition:all .35s}.greeting .open-gift:hover{background:linear-gradient(120deg,#174332,#285b40);transform:translateY(-3px);box-shadow:0 14px 30px #17433255}.greeting .gift-message.show{display:block}.greeting .gift-message strong{display:block;color:#e1bd79;margin-top:18px;font-weight:600}
-footer{text-align:center;padding:27px;color:#c1a078;font-family:'Playfair Display',serif;font-size:12px;letter-spacing:1.5px;direction:ltr;border-top:1px solid #4a2938;background:#140b12;position:relative;z-index:3}
-@media(max-width:800px){header{height:70px;padding:0 5%}.logo{font-size:22px}.header-right{gap:12px;font-size:10px}.hero{grid-template-columns:1fr;text-align:center;padding:45px 20px 15px;gap:10px}.intro{margin:auto}.intro h1{font-size:clamp(38px,9vw,55px)}.description{margin:18px auto 26px;max-width:440px}.tree-stage{min-height:480px;overflow:hidden}.stage-glow{width:350px;height:350px}.tree-platform{width:340px}.hero-note{margin-top:20px}.fields-row{grid-template-columns:1fr;gap:0}.creator{margin:25px 15px;padding:25px 19px}.creator h2{font-size:26px}.greeting{padding:30px 15px}.greeting .tree-stage{min-height:390px;overflow:hidden}.greeting .tree-stage .tree{transform:scale(.78)}.greeting .gift-message{padding:24px 18px}}
-@media(max-width:380px){.header-right{gap:8px}.tree{transform:scale(.88)}.tree-platform{width:300px}.greeting .tree-stage .tree{transform:scale(.72)}}
-@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition-duration:.01ms!important}}
+
+:root {
+ --bg:#160b12;
+ --ink:#f5e8df;
+ --green:#173d2d;
+ --green2:#24563d;
+ --gold:#d5b16e;
+ --red:#8f263e;
+ --wine:#4a1428;
+ --muted:#c4aeb0;
+ --panel:#24101b;
+ --panel-dark:#1a0d16;
+ --line:#6b3d4b;
+ --radius-lg:10px;
+ --radius-md:6px;
+ --radius-sm:4px;
+ --shadow-panel:0 24px 70px rgba(0,0,0,.48);
+ --shadow-glow:0 0 28px rgba(213,177,110,.16);
+ --ease:cubic-bezier(.22,1,.36,1);
+}
+
+*, *::before, *::after {
+ box-sizing:border-box;
+ margin:0;
+ padding:0;
+}
+
+html {
+ scroll-behavior:smooth;
+}
+
+body {
+ background:
+  radial-gradient(ellipse at 75% 20%,#3a1728 0%,transparent 42%),
+  radial-gradient(ellipse at 15% 85%,#173b2b 0%,transparent 38%),
+  linear-gradient(135deg,#100910,#1c0d17 55%,#101b14);
+ color:var(--ink);
+ font-family:'Cairo',sans-serif;
+ min-height:100vh;
+ overflow-x:hidden;
+}
+
+body::before {
+ content:"";
+ position:fixed;
+ inset:0;
+ pointer-events:none;
+ opacity:.18;
+ background-image:radial-gradient(#d8b77a .7px,transparent .7px);
+ background-size:34px 34px;
+ mask-image:linear-gradient(to bottom,black,transparent 85%);
+ z-index:0;
+}
+
+button,input,textarea,select {
+ font:inherit;
+}
+
+button {
+ cursor:pointer;
+}
+
+/* SHARED SURFACE & TYPOGRAPHY */
+
+.surface-card {
+ background:linear-gradient(155deg,rgba(43,20,33,.92),rgba(24,13,22,.95));
+ border:1px solid var(--line);
+ border-radius:var(--radius-lg);
+ box-shadow:var(--shadow-panel),var(--shadow-glow);
+ backdrop-filter:blur(14px);
+}
+
+.eyebrow {
+ color:var(--gold);
+ letter-spacing:4px;
+ font-family:'Playfair Display',serif;
+ font-size:12px;
+ direction:ltr;
+ margin-bottom:18px;
+ text-shadow:0 0 18px rgba(213,177,110,.25);
+}
+
+.section-title {
+ font-size:clamp(26px,3.6vw,34px);
+ font-weight:600;
+ color:#ebd0be;
+ margin-bottom:10px;
+ line-height:1.4;
+}
+
+.section-subtitle {
+ color:var(--muted);
+ font-size:13.5px;
+ line-height:2.05;
+ margin-bottom:26px;
+}
+
+/* BUTTONS */
+
+.btn-primary {
+ background:linear-gradient(125deg,#7f2038,#a43a4d);
+ color:#fff5e9;
+ border:1px solid #c17b78;
+ padding:14px 32px;
+ border-radius:var(--radius-sm);
+ transition:transform .35s var(--ease),background .35s var(--ease),box-shadow .35s var(--ease),border-color .35s var(--ease);
+ box-shadow:0 9px 28px rgba(127,32,56,.35);
+ letter-spacing:.2px;
+}
+
+.btn-primary:hover {
+ background:linear-gradient(125deg,#17432f,#286044);
+ border-color:#799879;
+ transform:translateY(-3px);
+ box-shadow:0 14px 32px rgba(23,67,47,.5);
+}
+
+.btn-ghost {
+ display:inline-flex;
+ align-items:center;
+ gap:8px;
+ background:rgba(255,255,255,.03);
+ border:1px solid rgba(213,177,110,.32);
+ color:#e4c5a0;
+ padding:9px 16px;
+ border-radius:var(--radius-sm);
+ font-size:13px;
+ transition:background .3s var(--ease),color .3s var(--ease),border-color .3s var(--ease),transform .3s var(--ease);
+}
+
+.btn-ghost:hover {
+ background:rgba(143,38,62,.24);
+ border-color:#c58c78;
+ color:#fff5e9;
+ transform:translateX(3px);
+}
+
+/* HEADER */
+
+header {
+ height:78px;
+ padding:0 6%;
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ border-bottom:1px solid var(--line);
+ background:rgba(20,9,16,.82);
+ backdrop-filter:blur(18px);
+ position:sticky;
+ top:0;
+ z-index:20;
+ box-shadow:0 8px 35px rgba(0,0,0,.32);
+}
+
+.logo {
+ font-family:'Playfair Display',serif;
+ font-size:27px;
+ font-style:italic;
+ direction:ltr;
+ color:#e2bd7a;
+ letter-spacing:.5px;
+ text-shadow:0 0 22px rgba(198,140,83,.28);
+ background:none;
+ border:0;
+}
+
+.header-right {
+ display:flex;
+ gap:22px;
+ align-items:center;
+ color:#d6c0ae;
+ font-size:11px;
+ letter-spacing:1.5px;
+}
+
+/* SNOW */
+
+.snow {
+ position:fixed;
+ inset:0;
+ overflow:hidden;
+ pointer-events:none;
+ z-index:2;
+}
+
+.snow i {
+ position:absolute;
+ top:-10px;
+ width:4px;
+ height:4px;
+ background:#f4d8cb;
+ border-radius:50%;
+ box-shadow:0 0 8px #e5b9a5;
+ animation:fall var(--speed) linear infinite;
+ animation-delay:var(--delay);
+ opacity:.75;
+}
+
+@keyframes fall {
+ to {
+  transform:translateY(105vh) translateX(55px);
+  opacity:.05;
+ }
+}
+
+/* HERO */
+
+.hero {
+ max-width:1450px;
+ margin:auto;
+ min-height:calc(100vh - 78px);
+ display:grid;
+ grid-template-columns:.9fr 1.1fr;
+ align-items:center;
+ padding:38px 6%;
+ gap:38px;
+ position:relative;
+ z-index:1;
+}
+
+.intro {
+ max-width:520px;
+ padding:36px;
+}
+
+.intro h1 {
+ font-family:'Playfair Display',serif;
+ font-size:clamp(38px,5vw,66px);
+ font-weight:400;
+ line-height:1.32;
+ color:var(--ink);
+ letter-spacing:-1px;
+ text-shadow:0 8px 35px rgba(0,0,0,.45);
+}
+
+.intro h1 span {
+ color:#d78b98;
+ font-style:italic;
+}
+
+.description {
+ color:#cbb6b5;
+ line-height:2.3;
+ font-size:14px;
+ margin:20px 0 30px;
+ max-width:450px;
+}
+
+.hero-note {
+ margin-top:28px;
+ color:#c2a477;
+ font-size:10px;
+ letter-spacing:2.5px;
+ direction:ltr;
+}
+
+/* TREE SCENE */
+
+.tree-stage {
+ min-height:540px;
+ position:relative;
+ display:flex;
+ justify-content:center;
+ align-items:center;
+ perspective:1100px;
+}
+
+.stage-glow {
+ position:absolute;
+ width:470px;
+ height:470px;
+ background:radial-gradient(circle,rgba(140,76,75,.32) 0%,rgba(53,91,65,.28) 36%,transparent 72%);
+ filter:blur(14px);
+}
+
+.tree-platform {
+ position:absolute;
+ width:400px;
+ height:85px;
+ bottom:45px;
+ border-radius:50%;
+ background:linear-gradient(180deg,#73534a,#34252a 70%,#1c171b);
+ box-shadow:0 22px 45px rgba(0,0,0,.55),inset 0 3px 8px rgba(241,215,179,.16);
+ transform:rotateX(60deg);
+ border:1px solid rgba(182,140,91,.45);
+}
+
+.tree {
+ position:relative;
+ width:320px;
+ height:420px;
+ transform-style:preserve-3d;
+ animation:treeFloat 6s ease-in-out infinite;
+ filter:drop-shadow(0 16px 20px rgba(0,0,0,.48));
+}
+
+@keyframes treeFloat {
+ 0%,100% {transform:translateY(0) rotateY(-5deg)}
+ 50% {transform:translateY(-10px) rotateY(5deg)}
+}
+
+.tree-name {
+ position:absolute;
+ top:0;
+ width:100%;
+ text-align:center;
+ font-family:'Playfair Display',serif;
+ font-size:26px;
+ color:#e0bd79;
+ direction:ltr;
+ z-index:10;
+ letter-spacing:.7px;
+ text-shadow:0 2px 14px rgba(213,168,91,.42);
+}
+
+.star-top {
+ position:absolute;
+ top:29px;
+ left:50%;
+ transform:translateX(-50%);
+ color:#e5c47b;
+ font-size:40px;
+ filter:drop-shadow(0 0 12px #e6c77c);
+ z-index:9;
+}
+
+.tree-part {
+ position:absolute;
+ left:50%;
+ transform:translateX(-50%);
+ width:0;
+ height:0;
+ border-left:var(--w) solid transparent;
+ border-right:var(--w) solid transparent;
+ border-bottom:var(--h) solid var(--c);
+ filter:drop-shadow(0 7px 8px rgba(0,0,0,.5));
+}
+
+.part1{top:85px;--w:42px;--h:100px;--c:#8b3445}
+.part2{top:130px;--w:78px;--h:130px;--c:#28553b}
+.part3{top:185px;--w:115px;--h:150px;--c:#1e4933}
+.part4{top:245px;--w:150px;--h:155px;--c:#143726}
+
+.tree-trunk {
+ position:absolute;
+ bottom:0;
+ left:50%;
+ transform:translateX(-50%);
+ width:35px;
+ height:65px;
+ background:linear-gradient(90deg,#39251e,#9b7049,#3a241e);
+ border-radius:2px;
+}
+
+.ornament {
+ position:absolute;
+ z-index:5;
+ width:13px;
+ height:13px;
+ border-radius:50%;
+ background:var(--o);
+ border:1px solid rgba(255,233,189,.65);
+ box-shadow:0 2px 8px rgba(0,0,0,.45),0 0 12px rgba(230,200,137,.42),inset -2px -2px 3px rgba(0,0,0,.25);
+}
+
+.ornament:nth-of-type(1){top:160px;left:130px}
+.ornament:nth-of-type(2){top:190px;left:200px}
+.ornament:nth-of-type(3){top:240px;left:90px}
+.ornament:nth-of-type(4){top:270px;left:230px}
+.ornament:nth-of-type(5){top:325px;left:115px}
+.ornament:nth-of-type(6){top:345px;left:190px}
+.ornament:nth-of-type(7){top:215px;left:145px}
+.ornament:nth-of-type(8){top:300px;left:165px}
+
+.garland {
+ position:absolute;
+ z-index:4;
+ width:190px;
+ height:180px;
+ left:50%;
+ top:155px;
+ transform:translateX(-50%);
+ border-bottom:2px dotted #e0bd79;
+ border-radius:0 0 50% 50%;
+ filter:drop-shadow(0 0 5px rgba(217,182,109,.55));
+}
+
+.gifts {
+ position:absolute;
+ bottom:30px;
+ width:100%;
+ display:flex;
+ justify-content:center;
+ gap:6px;
+ align-items:flex-end;
+ z-index:7;
+}
+
+.gift {
+ width:43px;
+ height:38px;
+ position:relative;
+ background:var(--gift);
+ border:1px solid rgba(242,213,165,.45);
+ border-radius:3px;
+ box-shadow:0 8px 14px rgba(0,0,0,.45),inset 0 2px 5px rgba(255,255,255,.22);
+ cursor:pointer;
+ transition:transform .35s var(--ease),filter .35s var(--ease),box-shadow .35s var(--ease),background .35s var(--ease);
+}
+
+.gift:hover {
+ transform:translateY(-13px) scale(1.09);
+ filter:brightness(1.15);
+ box-shadow:0 15px 24px rgba(0,0,0,.55);
+}
+
+.gift::before {
+ content:"";
+ position:absolute;
+ left:40%;
+ width:20%;
+ height:100%;
+ background:linear-gradient(90deg,#a77b42,#f1d99b,#b68b4e);
+}
+
+.gift::after {
+ content:"";
+ position:absolute;
+ top:-8px;
+ left:-3px;
+ width:calc(100% + 6px);
+ height:9px;
+ background:inherit;
+ border:1px solid rgba(242,213,165,.45);
+ border-radius:2px;
+}
+
+.gift:nth-child(2){height:55px;width:48px}
+.gift:nth-child(3){height:34px;width:38px}
+.gift:nth-child(4){height:48px;width:50px}
+.gift:nth-child(5){height:40px;width:40px}
+
+/* CREATOR */
+
+.creator {
+ display:none;
+ max-width:640px;
+ margin:48px auto;
+ padding:38px;
+ position:relative;
+ z-index:3;
+}
+
+.creator-top {
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ margin-bottom:22px;
+}
+
+.field {
+ margin-bottom:20px;
+}
+
+.field label {
+ display:block;
+ font-size:13px;
+ color:#e0c5ad;
+ font-weight:500;
+ margin-bottom:8px;
+}
+
+.field input,
+.field textarea,
+.field select {
+ width:100%;
+ border:1px solid #654052;
+ background:var(--panel-dark);
+ padding:14px;
+ outline:none;
+ border-radius:var(--radius-sm);
+ color:var(--ink);
+ transition:border-color .3s var(--ease),box-shadow .3s var(--ease);
+ color-scheme:dark;
+}
+
+.field input:focus,
+.field textarea:focus,
+.field select:focus {
+ border-color:#c58c78;
+ box-shadow:0 0 0 3px rgba(164,58,77,.2);
+}
+
+.field input::placeholder,
+.field textarea::placeholder {
+ color:#927b83;
+}
+
+.field textarea {
+ height:125px;
+ resize:vertical;
+ line-height:2;
+}
+
+.fields-row {
+ display:grid;
+ grid-template-columns:1fr 1fr;
+ gap:16px;
+}
+
+/* SHARE RESULT */
+
+.share-result {
+ display:none;
+ background:linear-gradient(135deg,#183729,#203c2d);
+ padding:24px;
+ margin-top:24px;
+ border:1px solid #547657;
+ border-radius:var(--radius-md);
+ color:#f1e4d1;
+}
+
+.share-result strong {
+ color:#e2c17d;
+}
+
+.share-result p {
+ margin:10px 0;
+ color:#d0c1ad;
+ font-size:13px;
+}
+
+.share-result input {
+ width:100%;
+ padding:13px;
+ direction:ltr;
+ border:1px solid #735b54;
+ background:#160e15;
+ color:#f4dfc9;
+ margin:12px 0;
+ border-radius:var(--radius-sm);
+}
+
+.copy-btn {
+ background:linear-gradient(120deg,#8a263d,#a83c50);
+ color:#fff;
+ border:1px solid #bd7c7d;
+ padding:11px 24px;
+ border-radius:var(--radius-sm);
+ transition:background .3s var(--ease),transform .3s var(--ease);
+}
+
+.copy-btn:hover {
+ background:var(--green2);
+ border-color:#799879;
+ transform:translateY(-2px);
+}
+
+/* RECIPIENT PAGE */
+
+.greeting {
+ display:none;
+ min-height:calc(100vh - 78px);
+ align-items:center;
+ justify-content:center;
+ flex-direction:column;
+ text-align:center;
+ padding:36px 20px 56px;
+ position:relative;
+ z-index:1;
+}
+
+.greeting-card {
+ width:100%;
+ max-width:660px;
+ padding:40px 32px;
+ display:flex;
+ flex-direction:column;
+ align-items:center;
+}
+
+.greeting-actions-top {
+ width:100%;
+ display:flex;
+ justify-content:flex-start;
+ margin-bottom:14px;
+}
+
+.greeting h1 {
+ font-family:'Playfair Display',serif;
+ font-size:clamp(34px,5.5vw,54px);
+ font-weight:400;
+ color:#e2b5a3;
+ direction:ltr;
+ letter-spacing:.5px;
+ text-shadow:0 5px 25px rgba(0,0,0,.45);
+}
+
+.greeting .from {
+ color:#c9afb0;
+ margin:10px 0 22px;
+ font-size:14px;
+}
+
+.greeting .tree-stage {
+ width:100%;
+ max-width:520px;
+ min-height:410px;
+}
+
+.greeting .tree-stage .tree {
+ transform:scale(.82);
+}
+
+.greeting .gift-message {
+ max-width:480px;
+ width:100%;
+ line-height:2.4;
+ color:#f0dfd5;
+ background:linear-gradient(145deg,#301725,#21111c);
+ border:1px solid #744153;
+ border-radius:var(--radius-md);
+ padding:30px;
+ box-shadow:0 20px 60px rgba(0,0,0,.5);
+ display:none;
+ white-space:pre-wrap;
+ animation:messageReveal .7s var(--ease) both;
+}
+
+@keyframes messageReveal {
+ from {opacity:0;transform:translateY(18px)}
+ to {opacity:1;transform:translateY(0)}
+}
+
+.greeting .open-gift {
+ padding:14px 36px;
+ background:linear-gradient(120deg,#8d293d,#aa4052);
+ color:#fff3e9;
+ border:1px solid #c17b7d;
+ border-radius:var(--radius-sm);
+ margin:16px 0 6px;
+ box-shadow:0 10px 28px rgba(141,41,61,.35);
+ transition:transform .35s var(--ease),background .35s var(--ease),box-shadow .35s var(--ease);
+}
+
+.greeting .open-gift:hover {
+ background:linear-gradient(120deg,#174332,#285b40);
+ border-color:#799879;
+ transform:translateY(-3px);
+ box-shadow:0 14px 30px rgba(23,67,50,.45);
+}
+
+.greeting .gift-message.show {
+ display:block;
+}
+
+.greeting .gift-message strong {
+ display:block;
+ color:#e1bd79;
+ margin-top:18px;
+ font-weight:600;
+}
+
+.greeting-foot {
+ margin-top:28px;
+ color:#b89c7c;
+ font-size:11px;
+ letter-spacing:2px;
+ direction:ltr;
+}
+
+/* FOOTER */
+
+footer {
+ text-align:center;
+ padding:27px;
+ color:#c1a078;
+ font-family:'Playfair Display',serif;
+ font-size:12px;
+ letter-spacing:1.5px;
+ direction:ltr;
+ border-top:1px solid #4a2938;
+ background:rgba(20,11,18,.92);
+ position:relative;
+ z-index:3;
+}
+
+/* RESPONSIVE */
+
+@media(max-width:800px) {
+ header {height:70px;padding:0 5%}
+ .logo {font-size:22px}
+ .header-right {gap:12px;font-size:10px}
+ .hero {grid-template-columns:1fr;text-align:center;padding:28px 16px 24px;gap:24px}
+ .intro {margin:auto;padding:28px 20px}
+ .intro h1 {font-size:clamp(36px,9vw,54px)}
+ .description {margin:18px auto 26px}
+ .tree-stage {min-height:460px;overflow:hidden}
+ .stage-glow {width:350px;height:350px}
+ .tree-platform {width:340px}
+ .fields-row {grid-template-columns:1fr;gap:0}
+ .creator {margin:24px 14px;padding:26px 19px}
+ .greeting {padding:24px 12px 40px}
+ .greeting-card {padding:26px 18px}
+ .greeting .tree-stage {min-height:390px;overflow:hidden}
+ .greeting .tree-stage .tree {transform:scale(.78)}
+ .greeting .gift-message {padding:24px 18px}
+}
+
+@media(max-width:380px) {
+ .header-right {gap:8px}
+ .tree {transform:scale(.88)}
+ .tree-platform {width:300px}
+ .greeting .tree-stage .tree {transform:scale(.72)}
+}
+
+@media(prefers-reduced-motion:reduce) {
+ *,*::before,*::after {
+  animation-duration:.01ms !important;
+  animation-iteration-count:1 !important;
+  scroll-behavior:auto !important;
+  transition-duration:.01ms !important;
+ }
+}
 </style>
 </head>
 
 <body>
 
 <header>
- <div class="logo">Tree of Wishes</div>
+ <button type="button" class="logo" onclick="goHome()">Tree of Wishes</button>
  <div class="header-right">
   <span>CREATE A MEMORY</span>
   <span>EN / AR</span>
  </div>
 </header>
 
-<div class="snow" id="snow"></div>
+<div class="snow" id="snow" aria-hidden="true"></div>
 
 <!-- الصفحة الرئيسية -->
 <main class="hero" id="home">
 
- <section class="intro">
+ <section class="intro surface-card">
   <div class="eyebrow">A TREE FULL OF LOVE</div>
 
   <h1>
@@ -86,7 +763,7 @@ footer{text-align:center;padding:27px;color:#c1a078;font-family:'Playfair Displa
    وذكرى جميلة. كل هدية تحمل اسماً، وكل اسم يحمل حكاية.
   </p>
 
-  <button class="primary" onclick="showCreator()">
+  <button type="button" class="btn-primary" onclick="showCreator()">
    أنشئ شجرتك الخاصة ✦
   </button>
 
@@ -128,30 +805,33 @@ footer{text-align:center;padding:27px;color:#c1a078;font-family:'Playfair Displa
 </main>
 
 <!-- إنشاء الهدية -->
-<section class="creator" id="creator">
- <button class="back-btn" onclick="goHome()">← العودة</button>
+<section class="creator surface-card" id="creator">
+ <div class="creator-top">
+  <button type="button" class="btn-ghost" onclick="goHome()">← العودة للرئيسية</button>
+  <span class="eyebrow" style="margin:0">CREATE GIFT</span>
+ </div>
 
- <h2>اصنع هدية جميلة</h2>
- <p>املأ التفاصيل التالية، وسننشئ لك رابطاً خاصاً لمفاجأة شخص تحبه.</p>
+ <h2 class="section-title">اصنع هدية جميلة</h2>
+ <p class="section-subtitle">املأ التفاصيل التالية، وسننشئ لك رابطاً خاصاً لمفاجأة شخص تحبه.</p>
 
  <div class="field">
-  <label>اسم الشجرة / اسم المستلم</label>
+  <label for="treeName">اسم الشجرة / اسم المستلم</label>
   <input id="treeName" placeholder="مثلاً: Jana's Tree">
  </div>
 
  <div class="fields-row">
   <div class="field">
-   <label>اسم المرسل</label>
+   <label for="sender">اسم المرسل</label>
    <input id="sender" placeholder="اسمك">
   </div>
   <div class="field">
-   <label>اسم المستلم</label>
+   <label for="receiver">اسم المستلم</label>
    <input id="receiver" placeholder="اسم الشخص">
   </div>
  </div>
 
  <div class="field">
-  <label>المناسبة</label>
+  <label for="occasion">المناسبة</label>
   <select id="occasion">
    <option value="هدية من القلب">هدية من القلب</option>
    <option value="عيد الميلاد">عيد الميلاد</option>
@@ -163,12 +843,12 @@ footer{text-align:center;padding:27px;color:#c1a078;font-family:'Playfair Displa
  </div>
 
  <div class="field">
-  <label>رسالة الهدية</label>
+  <label for="message">رسالة الهدية</label>
   <textarea id="message" placeholder="اكتب كلماتك الجميلة هنا..."></textarea>
  </div>
 
  <div class="field">
-  <label>لون الهدية</label>
+  <label for="giftColor">لون الهدية</label>
   <select id="giftColor">
    <option value="pink">وردي فاخر</option>
    <option value="red">أحمر ملكي</option>
@@ -177,7 +857,7 @@ footer{text-align:center;padding:27px;color:#c1a078;font-family:'Playfair Displa
   </select>
  </div>
 
- <button class="primary" onclick="createGift()" style="width:100%">
+ <button type="button" class="btn-primary" onclick="createGift()" style="width:100%">
   أنشئ رابط الهدية ✦
  </button>
 
@@ -185,56 +865,60 @@ footer{text-align:center;padding:27px;color:#c1a078;font-family:'Playfair Displa
   <strong>تم تجهيز هديتك! 🎁</strong>
   <p>انسخ الرابط وأرسله إلى الشخص الذي اخترته.</p>
   <input id="shareLink" readonly>
-  <button class="copy-btn" onclick="copyLink()">نسخ الرابط</button>
+  <button type="button" class="copy-btn" onclick="copyLink()">نسخ الرابط</button>
   <p id="copyStatus" style="margin-top:10px"></p>
  </div>
 </section>
 
 <!-- صفحة المستلم -->
 <section class="greeting" id="greeting">
+ <div class="greeting-card surface-card">
+  <div class="greeting-actions-top">
+   <button type="button" class="btn-ghost" onclick="goHome()">← إنشاء شجرة جديدة</button>
+  </div>
 
- <div class="eyebrow">A GIFT JUST FOR YOU</div>
- <h1 id="receiverTitle">Your Tree</h1>
- <p class="from" id="occasionText"></p>
+  <div class="eyebrow">A GIFT JUST FOR YOU</div>
+  <h1 id="receiverTitle">Your Tree</h1>
+  <p class="from" id="occasionText"></p>
 
- <div class="tree-stage">
-  <div class="stage-glow"></div>
-  <div class="tree">
-   <div class="tree-name" id="giftTreeName">Your Tree</div>
-   <div class="star-top">★</div>
-   <div class="tree-part part1"></div>
-   <div class="tree-part part2"></div>
-   <div class="tree-part part3"></div>
-   <div class="tree-part part4"></div>
-   <div class="tree-trunk"></div>
-   <div class="garland"></div>
-   <i class="ornament" style="--o:#d8a7a9"></i>
-   <i class="ornament" style="--o:#d8bd76"></i>
-   <i class="ornament" style="--o:#f0e5d1"></i>
-   <i class="ornament" style="--o:#b88c75"></i>
-   <i class="ornament" style="--o:#e3c27f"></i>
-   <i class="ornament" style="--o:#d7a5a5"></i>
-   <i class="ornament" style="--o:#eee0c0"></i>
-   <i class="ornament" style="--o:#d8bd76"></i>
-   <div class="gifts">
-    <div class="gift" id="present" style="--gift:#d78c9e"></div>
+  <div class="tree-stage">
+   <div class="stage-glow"></div>
+   <div class="tree">
+    <div class="tree-name" id="giftTreeName">Your Tree</div>
+    <div class="star-top">★</div>
+    <div class="tree-part part1"></div>
+    <div class="tree-part part2"></div>
+    <div class="tree-part part3"></div>
+    <div class="tree-part part4"></div>
+    <div class="tree-trunk"></div>
+    <div class="garland"></div>
+    <i class="ornament" style="--o:#d8a7a9"></i>
+    <i class="ornament" style="--o:#d8bd76"></i>
+    <i class="ornament" style="--o:#f0e5d1"></i>
+    <i class="ornament" style="--o:#b88c75"></i>
+    <i class="ornament" style="--o:#e3c27f"></i>
+    <i class="ornament" style="--o:#d7a5a5"></i>
+    <i class="ornament" style="--o:#eee0c0"></i>
+    <i class="ornament" style="--o:#d8bd76"></i>
+    <div class="gifts">
+     <div class="gift" id="present" style="--gift:#d78c9e" onclick="openMessage()"></div>
+    </div>
    </div>
   </div>
+
+  <button type="button" class="open-gift" id="openPresent" onclick="openMessage()">
+   افتح هديتك 🎁
+  </button>
+
+  <div class="gift-message" id="giftMessage">
+   <div id="messageContent"></div>
+   <strong id="senderName"></strong>
+  </div>
+
+  <p class="greeting-foot">
+   TREE OF WISHES • A MEMORY MADE FOR YOU
+  </p>
  </div>
-
- <button class="open-gift" id="openPresent" onclick="openMessage()">
-  افتح هديتك 🎁
- </button>
-
- <div class="gift-message" id="giftMessage">
-  <div id="messageContent"></div>
-  <strong id="senderName"></strong>
- </div>
-
- <p style="margin-top:30px;color:#aaa;font-size:11px">
-  TREE OF WISHES • A MEMORY MADE FOR YOU
- </p>
-
 </section>
 
 <footer>Tree of Wishes · Made with love</footer>
@@ -242,110 +926,132 @@ footer{text-align:center;padding:27px;color:#c1a078;font-family:'Playfair Displa
 <script>
 const $ = id => document.getElementById(id);
 
+const GIFT_COLORS = {
+ pink:'#d78c9e',
+ red:'#bd3449',
+ gold:'#c6a04d',
+ green:'#47775c'
+};
+
 function makeSnow() {
  const snow = $('snow');
- for(let i=0;i<65;i++){
-  const s=document.createElement('i');
-  s.style.left=Math.random()*100+'%';
-  s.style.animationDelay=Math.random()*8+'s';
-  s.style.setProperty('--speed',(5+Math.random()*10)+'s');
+ for (let i = 0; i < 65; i++) {
+  const s = document.createElement('i');
+  s.style.left = Math.random() * 100 + '%';
+  s.style.animationDelay = Math.random() * 8 + 's';
+  s.style.setProperty('--speed', (5 + Math.random() * 10) + 's');
   snow.appendChild(s);
  }
 }
 
 function showCreator() {
- $('home').style.display='none';
- $('creator').style.display='block';
- window.scrollTo(0,0);
+ $('home').style.display = 'none';
+ $('greeting').style.display = 'none';
+ $('creator').style.display = 'block';
+ window.scrollTo(0, 0);
 }
 
 function goHome() {
- $('creator').style.display='none';
- $('home').style.display='grid';
- window.scrollTo(0,0);
+ if (location.hash.startsWith('#gift=')) {
+  history.replaceState(null, '', location.pathname + location.search);
+ }
+ $('creator').style.display = 'none';
+ $('greeting').style.display = 'none';
+ $('home').style.display = 'grid';
+ document.title = 'Tree of Wishes | A Gift of Love';
+ window.scrollTo(0, 0);
+}
+
+function getBaseShareUrl() {
+ return location.protocol === 'file:'
+  ? location.href.split('#')[0]
+  : location.origin + location.pathname;
 }
 
 function createGift() {
- const data={
-  tree:$('treeName').value.trim(),
-  sender:$('sender').value.trim(),
-  receiver:$('receiver').value.trim(),
-  occasion:$('occasion').value,
-  message:$('message').value.trim(),
-  color:$('giftColor').value
+ const data = {
+  tree: $('treeName').value.trim(),
+  sender: $('sender').value.trim(),
+  receiver: $('receiver').value.trim(),
+  occasion: $('occasion').value,
+  message: $('message').value.trim(),
+  color: $('giftColor').value
  };
 
- if(!data.tree || !data.sender || !data.receiver || !data.message){
+ if (!data.tree || !data.sender || !data.receiver || !data.message) {
   alert('يرجى تعبئة جميع الحقول.');
   return;
  }
 
  try {
-  const encoded=encodeURIComponent(JSON.stringify(data));
-  const link=location.origin+location.pathname+'#gift='+encoded;
+  const encoded = encodeURIComponent(JSON.stringify(data));
+  const link = getBaseShareUrl() + '#gift=' + encoded;
 
-  $('shareLink').value=link;
-  $('shareResult').style.display='block';
-  $('copyStatus').textContent='';
+  $('shareLink').value = link;
+  $('shareResult').style.display = 'block';
+  $('copyStatus').textContent = '';
 
-  $('shareResult').scrollIntoView({behavior:'smooth'});
- } catch(e) {
+  $('shareResult').scrollIntoView({ behavior: 'smooth' });
+ } catch (e) {
   alert('تعذر إنشاء الرابط.');
  }
 }
 
 async function copyLink() {
- const input=$('shareLink');
+ const input = $('shareLink');
  try {
   await navigator.clipboard.writeText(input.value);
-  $('copyStatus').textContent='تم نسخ الرابط بنجاح ✓';
- } catch(e) {
+  $('copyStatus').textContent = 'تم نسخ الرابط بنجاح ✓';
+ } catch (e) {
   input.select();
   document.execCommand('copy');
-  $('copyStatus').textContent='تم نسخ الرابط ✓';
+  $('copyStatus').textContent = 'تم نسخ الرابط ✓';
  }
 }
 
 function loadGift() {
- const hash=location.hash;
-
- if(!hash.startsWith('#gift=')) return;
+ const hash = location.hash;
+ if (!hash.startsWith('#gift=')) return;
 
  try {
-  const data=JSON.parse(decodeURIComponent(hash.slice(6)));
+  const data = JSON.parse(decodeURIComponent(hash.slice(6)));
+  if (!data.tree || !data.sender || !data.receiver || !data.message) return;
 
-  if(!data.tree || !data.sender || !data.receiver || !data.message) return;
+  $('home').style.display = 'none';
+  $('creator').style.display = 'none';
+  $('greeting').style.display = 'flex';
 
-  $('home').style.display='none';
-  $('creator').style.display='none';
-  $('greeting').style.display='flex';
+  $('receiverTitle').textContent = data.receiver;
+  $('giftTreeName').textContent = data.tree;
+  $('occasionText').textContent = data.occasion;
+  $('messageContent').textContent = data.message;
+  $('senderName').textContent = 'بكل المحبة، ' + data.sender;
 
-  $('receiverTitle').textContent=data.receiver;
-  $('giftTreeName').textContent=data.tree;
-  $('occasionText').textContent=data.occasion;
-  $('messageContent').textContent=data.message;
-  $('senderName').textContent='بكل المحبة، '+data.sender;
-
-  const colors={
-   pink:'#d78c9e',
-   red:'#bd3449',
-   gold:'#c6a04d',
-   green:'#47775c'
-  };
-
-  $('present').style.setProperty('--gift',colors[data.color]||colors.pink);
-  document.title=data.tree+' | Tree of Wishes';
-
- } catch(e) {
+  $('present').style.setProperty('--gift', GIFT_COLORS[data.color] || GIFT_COLORS.pink);
+  $('giftMessage').classList.remove('show');
+  $('openPresent').style.display = 'inline-block';
+  document.title = data.tree + ' | Tree of Wishes';
+ } catch (e) {
   console.error('Invalid gift link');
  }
 }
 
 function openMessage() {
  $('giftMessage').classList.add('show');
- $('openPresent').style.display='none';
- $('giftMessage').scrollIntoView({behavior:'smooth',block:'center'});
+ $('openPresent').style.display = 'none';
+ $('giftMessage').scrollIntoView({ behavior: 'smooth', block: 'center' });
 }
+
+$('treeName').addEventListener('input', e => {
+ const val = e.target.value.trim();
+ $('mainTreeName').textContent = val || 'Your Tree';
+});
+
+$('giftColor').addEventListener('change', e => {
+ $('present').style.setProperty('--gift', GIFT_COLORS[e.target.value] || GIFT_COLORS.pink);
+});
+
+window.addEventListener('hashchange', loadGift);
 
 makeSnow();
 loadGift();
